@@ -29,7 +29,7 @@ codexkg = CodexKg(
 )
 ```
 
-### Importing Data to Codex
+### Importing Schema to Codex
 
 If you already have a Grakn database and want to be able to use Codex on it, you can import your schema for Codex to use and begin using it right away
 
