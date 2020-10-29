@@ -330,4 +330,21 @@ ans = codexkg.find(
 ```
 
 
+## Example output
 
+
+```
+{'Company':         name   budget
+0     Google   999.99
+1     Amazon  1000.00
+2      Apple   123.45
+3  Microsoft   500.00}
+
+{'Company':      name  budget
+0  Google  999.99,
+ 'Product':   product_type   name
+0        phone  Pixel,
+ 'Productize': None}
+
+
+```
