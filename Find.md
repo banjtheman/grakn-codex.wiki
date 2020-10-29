@@ -19,6 +19,7 @@ You can find concepts and filter by attribute condition. Depending on the data t
 
 ### String attributes
 
+These are the conditions you can use for find on strings.
 
 #### Equals
 
@@ -66,19 +67,81 @@ ans = codexkg.find(
 
 #### Not Contains
 
-Find concept with a STRING_ATTRIBUTE that does not contains VALUE
+Find concept with a STRING_ATTRIBUTE that does not contain VALUE
 
 ```Python
 # Find Companies that has a name that does not contain oog
 ans = codexkg.find(
     concept="Company",
     concept_attrs=["name"],
-    concept_conds=["contains"],
+    concept_conds=["not contains"],
     concept_values=["oog"],
  )
 ```
 
 
+### Numeric attributes
+
+These are the conditions you can use for find on doubles and longs
+
+
+#### Equals
+
+Find concept with a NUM_ATTRIBUTE that equals VALUE
+
+```Python
+# Find Companies that has a budget equal to 100
+ans = codexkg.find(
+    concept="Company",
+    concept_attrs=["budget"],
+    concept_conds=["equals"],
+    concept_values=[100],
+ )
+```
+
+
+#### Not Equals
+
+Find concept with a NUM_ATTRIBUTE that does not equal VALUE
+
+```Python
+# Find Companies that has a budget not equal to 100
+ans = codexkg.find(
+    concept="Company",
+    concept_attrs=["name"],
+    concept_conds=["not equals"],
+    concept_values=[100],
+ )
+```
+
+
+#### Greater than
+
+Find concept with a NUM_ATTRIBUTE that is greater than VALUE
+
+```Python
+# Find Companies that has a budget greater than 100
+ans = codexkg.find(
+    concept="Company",
+    concept_attrs=["budget"],
+    concept_conds=["greater than"],
+    concept_values=[100],
+ )
+```
+
+#### Less than
+
+Find concept with a NUM_ATTRIBUTE that is less than VALUE
+
+```Python
+# Find Companies that has a budget less than 100
+ans = codexkg.find(
+    concept="Company",
+    concept_attrs=["budget"],
+    concept_conds=["less than"],
+    concept_values=[100],
+ )
+```
 
 
 
