@@ -51,3 +51,17 @@ def compute_searches(codexkg):
 
 
 ```
+
+
+
+## Example output
+
+```python
+{'Mean': [{'answer': 655.86,
+           'concept': 'Company',
+           'query': 'compute mean of budget, in Company;'}],
+ 'Standard Deviation': [{'answer': 368.9886665603702,
+                         'concept': 'Company',
+                         'query': 'compute std of budget, in Company;'}]}
+
+```
