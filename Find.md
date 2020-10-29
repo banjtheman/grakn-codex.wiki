@@ -145,9 +145,94 @@ ans = codexkg.find(
 
 
 
+### Date attributes
+
+These are the conditions you can use for find on dates
+
+#### On
+
+Find concept with a date that is on VALUE
+
+```Python
+# Find Companies with a founding date after 04/01/2020
+ans = codexkg.find(
+    concept="Company",
+    concept_attrs=["founded_on"],
+    concept_conds=["on"],
+    concept_values=["2020-04-01"],
+ )
+```
+
+#### Not On
+
+Find concept with a date that is not on VALUE
+
+```Python
+# Find Companies with a founding date after 04/01/2020
+ans = codexkg.find(
+    concept="Company",
+    concept_attrs=["founded_on"],
+    concept_conds=["not on"],
+    concept_values=["2020-04-01"],
+ )
+```
 
 
+#### After
+
+Find concept with a date that is after VALUE
+
+```Python
+# Find Companies with a founding date after 04/01/2020
+ans = codexkg.find(
+    concept="Company",
+    concept_attrs=["founded_on"],
+    concept_conds=["after"],
+    concept_values=["2020-04-01"],
+ )
+```
+
+#### Before
+
+Find concept with a date that is before VALUE
+
+```Python
+# Find Companies with a founding date before 04/01/2020
+ans = codexkg.find(
+    concept="Company",
+    concept_attrs=["founded_on"],
+    concept_conds=["before"],
+    concept_values=["2020-04-01"],
+ )
+```
 
 
+#### Between
 
+Find concept with a date that is between VALUES
+
+```Python
+# Find Companies with a founding date between 04/01/2020 and 08/01/2020
+ans = codexkg.find(
+    concept="Company",
+    concept_attrs=["founded_on"],
+    concept_conds=["between"],
+    concept_values=["2020-04-01 2020-08-01"],
+ )
+```
+
+
+#### Not Between
+
+Find concept with a date that is not between VALUES
+
+```Python
+# Find Companies with a founding date between 04/01/2020 and 08/01/2020
+ans = codexkg.find(
+    concept="Company",
+    concept_attrs=["founded_on"],
+    concept_conds=["not between"],
+    concept_values=["2020-04-01 2020-08-01"],
+ )
+```
 
