@@ -58,8 +58,9 @@ touch example.py
 # Open example.py
 ```
 
-2. Add the imports, and main function
+2. Add the imports and main function
 ```python
+import logging
 import pandas as pd
 from codex import CodexKg
 
@@ -86,12 +87,7 @@ def main():
 ```
 
 
-4. Next import the sample data as a dataframe, and load into grakn
-
-the `create_entity` function takes in a dataframe, the name you want to call the entity, and the key column  
-
-the `create_relationship` function takes in a dataframe, the name you want to call the relationship and the two entities in the relationship  
-**The first two columns in the company_products dataframe must match the corresponding entities. In this example it is produced and produces, so we use Product and then Company.**
+4. Next import the sample data as a dataframe, and load into Grakn
 
 ```python
 def loading_data(codexkg):
@@ -108,6 +104,16 @@ def loading_data(codexkg):
     # create rels
     codexkg.create_relationship(company_products, "Productize", "Product", "Company")
 ```
+
+the `create_entity` function takes in a dataframe, the name you want to call the entity, and the key column  
+
+the `create_relationship` function takes in a dataframe, the name you want to call the relationship and the two entities in the relationship  
+**The first two columns in the company_products dataframe must match the corresponding entities. In this example it is produced and produces, so we use Product and then Company.**
+
+Our schema is pretty simple... Companies produce Products.  
+Two entities and one relationship, thus 3 CSVs 
+
+
 
 5. Once the data is loaded we can do a query
 
@@ -131,7 +137,72 @@ def find_searches(codexkg):
 ```
 
 
+The final code should look like
 
+
+```python
+import logging
+import pandas as pd
+from codex import CodexKg
+
+def loading_data(codexkg):
+
+    # load data from csv
+    tech_companies = pd.read_csv("sample_data/tech_companies.csv")
+    tech_products = pd.read_csv("sample_data/tech_products.csv")
+    company_products = pd.read_csv("sample_data/tech_products_rel.csv")
+
+    # create entites
+    codexkg.create_entity(tech_companies, "Company", entity_key="name")
+    codexkg.create_entity(tech_products, "Product", entity_key="name")
+
+    # create rels
+    codexkg.create_relationship(company_products, "Productize", "Product", "Company")
+
+def find_searches(codexkg):
+
+    # Find all companies
+    ans = codexkg.find("Company")
+
+    logging.info(ans)
+
+    # Find Companies that has a name equal to Google
+    ans = codexkg.find(
+        concept="Company",
+        concept_attrs=["name"],
+        concept_conds=["equals"],
+        concept_values=["Google"],
+    )
+
+    logging.info(ans)
+
+
+def main():
+    print("Codex Example")
+
+    # Init Codex
+    codexkg = CodexKg()
+
+    # Connect to keyspace
+    codexkg.create_db("tech_example")
+    # load data
+    loading_data(codexkg)
+    # find data
+    find_searches(codexkg)
+
+    logging.info("Done and Done")
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+You can test simply by running...
+
+```
+python example.py
+```
 
 
 
