@@ -27,7 +27,7 @@ You must also name your entity, for this we will name it Company.
 
 Here is the full example of loading the data.
 
-```
+```python
 import pandas as pd
 from codex import CodexKg
 
@@ -47,7 +47,7 @@ codexkg.create_entity(tech_companies, "Company", "name")
 
 You can verify the data was entered by doing a find all query
 
-```
+```python
 # Find all companies
 ans = codexkg.find("Company")
 print(ans)
