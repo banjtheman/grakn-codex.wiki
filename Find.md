@@ -5,7 +5,7 @@ This page will go into detail on how the Find function works. Find is how you ca
 ## Find All of a concept
 
 To get all data of a concept, simply pass in the concept. 
-```
+```python
 # Find all companies
 ans = codexkg.find("Company")
 
@@ -311,7 +311,7 @@ Each array corresponds to the rel_actions
 * with_rel_values = is an array of arrays. The array you make should be the values for the other concept ([["pixel"]])
 
 
-```
+```python
 ans = codexkg.find(
      concept="Company",
      concept_attrs=["name", "budget"],
