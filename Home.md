@@ -46,7 +46,7 @@ pip install --editable .
 
 ## Your first Codex project
 
-Now that the setup is out of the way, we can now begin using Codex. For this walkthrough we will use the simple data in the sample_data folder of the repo.
+Now that the setup is out of the way, we can now begin using Codex. For this walkthrough, we will use the simple data in the sample_data folder of the repo.
 
 
 1. Init Codex
@@ -200,9 +200,14 @@ if __name__ == "__main__":
 
 You can test simply by running...
 
-```
+```bash
 python example.py
 ```
+
+
+Check out the [Find](https://github.com/banjtheman/grakn-codex/wiki/Find) page for advanced usage
+
+
 
 
 
