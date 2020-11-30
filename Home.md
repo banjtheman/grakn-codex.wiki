@@ -37,10 +37,10 @@ mkdir -p redis_data
 docker-compose up -d
 ```
 
-5.  Next we can install the codex module locally
+5.  Next we can install codex via pip
  
 ```
-pip install --editable .
+pip install grakn-codex
 ```
 
 
