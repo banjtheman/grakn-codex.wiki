@@ -83,6 +83,40 @@ print(ans)
 
 
 
+## Adding relationships
+
+In this example, we will add data to an already created relationship from the following CSV. 
+
+```
+produced,produces,note
+Apple Tv,Apple,"the first one"
+Google Home,Google,"ok google"
+Amazon Echo,Amazon,"Alexa..."
+Microsoft Surface,Microsoft,"best laptop ever"
+```
+
+We use pandas to load the data, and then just us the add_relationships function to insert
+
+```python
+
+import pandas as pd
+from codex import CodexKg
+
+# Init Codex 
+codexkg = CodexKg()
+
+# Connect to keyspace
+codexkg.create_db("tech_example")
+
+# Load dataframe
+company_products2 = pd.read_csv("sample_data/tech_products_rel2.csv")
+
+# Insert new data
+codexkg.add_relationships(company_products2, "Productize")
+```
+
+
+
 
  
 
